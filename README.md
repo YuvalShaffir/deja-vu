@@ -26,12 +26,13 @@ bash <(gh api repos/YuvalShaffir/deja-vu/contents/scripts/new-project.sh -H "Acc
 
 Add `--public` for a public repo; the default is private. From a clone of this repo, `scripts/new-project.sh my-app` does the same.
 
-The script creates and clones the repo, renames the package, sets up the `dependencies` label, auto-merge and branch protection, installs the dependencies and skills, and pushes the first commit.
+The script creates and clones the repo, renames the package, sets up the `dependencies` label, auto-merge and branch protection, writes a starter README, installs the newest dependencies and skills, and pushes the first commit.
+
+CI, releases and Dependabot are off in this repo. The script turns them on in the new project by removing the lines marked `# template only`, so use it instead of GitHub's "Use this template" button.
 
 ## What to edit after
 
-- **`README.md`:** replace this text with your project's own.
-- **`pyproject.toml`:** the description, and the Python versions if you need different ones.
+- **`README.md` and `pyproject.toml`:** the description, and the Python versions if you need different ones.
 - **`src/` and `tests/`:** replace the example `greeting` module and its test.
 - **`.github/workflows/release.yml`:** delete it if you don't publish to PyPI. Otherwise follow the comment at the top.
 - **`capabilities.yaml`:** add or remove skills for this project, then run `capa install`.
