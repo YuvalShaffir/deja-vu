@@ -14,7 +14,7 @@ This setup was inspired by my genius friend Daniel Nachum ([@danielnachumdev](ht
 - **Dependabot:** weekly updates for uv and GitHub Actions, merged automatically once CI passes.
 - **Releases:** pushing a `v*.*.*` tag runs the release workflow. PyPI publishing has a known limitation, explained at the top of [`release.yml`](.github/workflows/release.yml).
 - **GitHub files:** issue forms, a PR template and code owners.
-- **Claude Code:** a `CLAUDE.md` with the project's commands, and `.claude/skills/` for project-specific skills.
+- **Agent setup:** an `AGENTS.md` with the project's commands, which `CLAUDE.md` imports for Claude Code, and `.claude/skills/` for project-specific skills.
 
 ## Start a project
 
@@ -39,7 +39,7 @@ The script creates and clones the repo, renames the package, sets up the `depend
 ## How it fits together
 
 - **[green-or-go-home](https://github.com/YuvalShaffir/green-or-go-home)** holds the CI. The workflows here only call its reusable workflows at `@v1`, so a fix there reaches every project without a change in each repo.
-- **[bag-of-tricks](https://github.com/YuvalShaffir/bag-of-tricks)** holds my Claude Code skills. They are installed once, globally in `~/.claude`, so nothing is copied here. `CLAUDE.md` says when to use each one.
+- **[bag-of-tricks](https://github.com/YuvalShaffir/bag-of-tricks)** holds my Claude Code skills. They are installed once, globally in `~/.claude`, so nothing is copied here. `AGENTS.md` says when to use each one.
 
 ## Public and private repos
 
