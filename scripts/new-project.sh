@@ -76,6 +76,32 @@ git grep -lIzE 'my[-_]package' -- . ':!uv.lock' |
 KEY="${OWNER}_$name" perl -pi -e \
   's/^sonar\.projectKey=.*/sonar.projectKey=$ENV{KEY}/' sonar-project.properties
 
+# Lines marked "template only" keep CI, releases and Dependabot off in the
+# template. Remove them, keeping any condition that comes before "&& github".
+perl -ni -e 'if (/# template only$/) { s/ && github\..*// or next } print' \
+  .github/workflows/*.yml .github/dependabot.yml
+YEAR="$(date +%Y)" perl -pi -e 's/\(c\) \d{4}/(c) $ENV{YEAR}/' LICENSE
+
+cat >README.md <<EOF
+# $name
+
+A short description of the project.
+
+## Development
+
+\`\`\`bash
+uv sync
+uv run pre-commit install
+capa install
+\`\`\`
+
+[AGENTS.md](AGENTS.md) lists the checks CI runs and how to run them locally.
+
+## License
+
+[MIT](LICENSE)
+EOF
+
 # --- GitHub settings ---------------------------------------------------------
 
 step "Configuring $repo"
@@ -105,7 +131,7 @@ fi
 # --- First commit ------------------------------------------------------------
 
 step "Installing dependencies"
-uv lock
+uv lock --upgrade # start from the newest versions, not the template's
 uv sync
 uv run pre-commit install
 capa --headless install --yes

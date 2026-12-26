@@ -17,6 +17,7 @@ permissions: {}
 
 jobs:
   release:
+    if: github.repository != 'YuvalShaffir/deja-vu' # template only
     uses: YuvalShaffir/green-or-go-home/.github/workflows/release.yml@v1
     permissions:
       contents: write # create the GitHub Release
