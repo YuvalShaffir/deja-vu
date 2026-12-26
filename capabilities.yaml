@@ -96,5 +96,12 @@ skills:
     def:
       repo: danielnachumdev/skills::writing-python
 
+# Every skill in the repo is installed; nothing to list here when one is added.
+plugins:
+  - id: bags-of-tricks
+    type: github
+    def:
+      repo: YuvalShaffir/bags-of-tricks
+
 servers: []
 tools: []
