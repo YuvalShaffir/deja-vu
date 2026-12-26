@@ -1,0 +1,18 @@
+# Requires one of bumpPatch, bumpMinor, bumpMajor or noBump on each PR.
+# The release job in ci.yml reads it after the merge.
+name: PR label
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  semver:
+    if: github.repository != 'YuvalShaffir/deja-vu' # template only
+    uses: YuvalShaffir/green-or-go-home/.github/workflows/semver-label.yml@v1
