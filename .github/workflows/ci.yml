@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    uses: YuvalShaffir/green-or-go-home/.github/workflows/python-ci.yml@v1
+    with:
+      mypy-args: "" # use [tool.mypy] files from pyproject.toml
+
+  # Skips itself on private repos, Dependabot PRs and when SONAR_TOKEN is not set.
+  sonarqube:
+    needs: [python]
+    uses: YuvalShaffir/green-or-go-home/.github/workflows/sonarqube.yml@v1
+    secrets: inherit
+
+  # The only required check on main, so the Python matrix can change without
+  # touching branch protection.
+  ci-passed:
+    name: CI passed
+    runs-on: ubuntu-latest
+    needs: [python]
+    if: always()
+    permissions: {}
+    steps:
+      - name: Require the python job to succeed
+        env:
+          RESULT: ${{ needs.python.result }}
+        run: |
+          echo "python: $RESULT"
+          [ "$RESULT" = "success" ]
+
+  # Does nothing unless the PR was opened by Dependabot.
+  dependabot-auto-merge:
+    needs: [ci-passed]
+    uses: YuvalShaffir/green-or-go-home/.github/workflows/dependabot-auto-merge.yml@v1
+    permissions:
+      contents: write
+      pull-requests: write
