@@ -14,11 +14,11 @@ This setup was inspired by my genius friend Daniel Nachum ([@danielnachumdev](ht
 - **Dependabot:** weekly updates for uv and GitHub Actions, merged automatically once CI passes.
 - **Releases:** pushing a `v*.*.*` tag runs the release workflow. PyPI publishing has a known limitation, explained at the top of [`release.yml`](.github/workflows/release.yml).
 - **GitHub files:** issue forms, a PR template and code owners.
-- **Agent setup:** an `AGENTS.md` with the project's commands, which `CLAUDE.md` imports for Claude Code, and `.claude/skills/` for project-specific skills.
+- **Agent setup:** an `AGENTS.md` with the project's commands, which `CLAUDE.md` imports for Claude Code, and a `capabilities.yaml` that installs the same pinned skills in every project.
 
 ## Start a project
 
-You need [uv](https://docs.astral.sh/uv/), git and [gh](https://cli.github.com/), logged in with `gh auth login`. From the folder where the project should go, run:
+You need [uv](https://docs.astral.sh/uv/), git, [CAPA](https://capa.sh) and [gh](https://cli.github.com/), logged in with `gh auth login`. From the folder where the project should go, run:
 
 ```bash
 bash <(gh api repos/YuvalShaffir/deja-vu/contents/scripts/new-project.sh -H "Accept: application/vnd.github.raw") my-app
@@ -26,7 +26,7 @@ bash <(gh api repos/YuvalShaffir/deja-vu/contents/scripts/new-project.sh -H "Acc
 
 Add `--public` for a public repo; the default is private. From a clone of this repo, `scripts/new-project.sh my-app` does the same.
 
-The script creates and clones the repo, renames the package, sets up the `dependencies` label, auto-merge and branch protection, installs everything and pushes the first commit.
+The script creates and clones the repo, renames the package, sets up the `dependencies` label, auto-merge and branch protection, installs the dependencies and skills, and pushes the first commit.
 
 ## What to edit after
 
@@ -34,12 +34,14 @@ The script creates and clones the repo, renames the package, sets up the `depend
 - **`pyproject.toml`:** the description, and the Python versions if you need different ones.
 - **`src/` and `tests/`:** replace the example `greeting` module and its test.
 - **`.github/workflows/release.yml`:** delete it if you don't publish to PyPI. Otherwise follow the comment at the top.
+- **`capabilities.yaml`:** add or remove skills for this project, then run `capa install`.
 - **`LICENSE`:** the template is MIT. For a closed-source project, replace it and update `license` in `pyproject.toml`.
 
 ## How it fits together
 
 - **[green-or-go-home](https://github.com/YuvalShaffir/green-or-go-home)** holds the CI. The workflows here only call its reusable workflows at `@v1`, so a fix there reaches every project without a change in each repo.
-- **[bag-of-tricks](https://github.com/YuvalShaffir/bag-of-tricks)** holds my Claude Code skills. They are installed once, globally in `~/.claude`, so nothing is copied here. `AGENTS.md` says when to use each one.
+- **[CAPA](https://capa.sh)** installs the skills listed in `capabilities.yaml`. For now they come from [mattpocock/skills](https://github.com/mattpocock/skills). To use another agent, change `providers` and run `capa install`.
+- **[bags-of-tricks](https://github.com/YuvalShaffir/bags-of-tricks)** will hold my own skills. Once they exist, they go in `capabilities.yaml` too.
 
 ## Public and private repos
 

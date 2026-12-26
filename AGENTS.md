@@ -5,6 +5,7 @@
 ```bash
 uv sync
 uv run pre-commit install
+capa install
 ```
 
 ## Run the checks exactly like CI
@@ -44,10 +45,12 @@ There is no result when the scan was skipped: private repo, Dependabot PR, fork 
 
 ## Skills
 
-These come from [bag-of-tricks](https://github.com/YuvalShaffir/bag-of-tricks), installed globally in `~/.claude`. If one is missing, say so and carry on without it.
+[CAPA](https://capa.sh) installs every skill from `capabilities.yaml`, at the versions pinned in `capabilities.lock`. Edit those skills at their source: `.claude/skills/` is generated and ignored by git.
 
-- `writing-python`: the code conventions. Use it before writing or changing any Python.
-- `new-feature`: use it when starting a feature, before writing code.
-- `python-solid-review`: use it on finished Python changes before opening a PR, and when asked to review Python design or quality.
+- **Add one from GitHub:** `capa add owner/repo::path/to/skill --install`.
+- **Add one for this project only:** write `skills/<name>/SKILL.md`, then run `capa add ./skills/<name> --install`.
+- **Update to newer versions:** `capa upgrade`.
 
-Skills for this project only go in `.claude/skills/<skill-name>/SKILL.md` and are committed.
+Commit `capabilities.yaml` and `capabilities.lock` after any of these.
+
+Use `code-review` on finished changes before opening a PR, and `pr` to write its description.
