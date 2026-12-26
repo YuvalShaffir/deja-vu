@@ -1,0 +1,23 @@
+# Delete this file if the project isn't published to PyPI. Otherwise:
+#   1. Create a "pypi" environment (Settings > Environments).
+#   2. Add a PyPI Trusted Publisher for this repo: workflow "release.yml",
+#      environment "pypi".
+#
+# Known limitation: PyPI does not accept Trusted Publishing from a reusable
+# workflow (https://github.com/pypi/warehouse/issues/11096), so expect the
+# publish job to fail with "invalid-publisher" until PyPI supports it or the
+# publish step moves into this file.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions: {}
+
+jobs:
+  release:
+    uses: YuvalShaffir/green-or-go-home/.github/workflows/release.yml@v1
+    permissions:
+      contents: write # create the GitHub Release
+      id-token: write # PyPI Trusted Publishing
