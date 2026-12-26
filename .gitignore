@@ -224,8 +224,12 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Claude Code: keep .claude/skills committed, ignore personal settings
+# Claude Code personal settings
 .claude/settings.local.json
+
+# Skills installed by `capa install`; capabilities.yaml and .lock are the source
+.claude/skills/*
+!.claude/skills/.gitkeep
 
 # Editors and OS
 .idea/

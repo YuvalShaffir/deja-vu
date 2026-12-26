@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/infragate/capa/main/schema/capabilities.schema.json
+providers:
+  - claude-code
+
+options:
+  toolExposure: search
+  agentActivity: false # no hooks that record agent activity
+
+skills:
+  - id: capabilities-manager
+    type: github
+    def:
+      repo: infragate/capa@capabilities-manager
+
+  # https://github.com/mattpocock/skills
+  - id: grill-with-docs
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/grill-with-docs
+  - id: domain-modeling
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/domain-modeling
+  - id: tdd
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/tdd
+  - id: codebase-design
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/codebase-design
+  - id: implement
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/implement
+  - id: diagnosing-bugs
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/diagnosing-bugs
+  - id: improve-codebase-architecture
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/improve-codebase-architecture
+  - id: code-review
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/code-review
+  - id: pr
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/pr
+  - id: setup-matt-pocock-skills
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/setup-matt-pocock-skills
+  - id: to-spec
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/to-spec
+  - id: to-tickets
+    type: github
+    def:
+      repo: mattpocock/skills::skills/engineering/to-tickets
+  - id: grill-me
+    type: github
+    def:
+      repo: mattpocock/skills::skills/productivity/grill-me
+  - id: grilling
+    type: github
+    def:
+      repo: mattpocock/skills::skills/productivity/grilling
+  - id: handoff
+    type: github
+    def:
+      repo: mattpocock/skills::skills/productivity/handoff
+  - id: writing-for-agents
+    type: github
+    def:
+      repo: mattpocock/skills::skills/productivity/writing-for-agents
+
+  # https://github.com/danielnachumdev/skills
+  - id: async
+    type: github
+    def:
+      repo: danielnachumdev/skills::async
+  - id: pr-screenshots
+    type: github
+    def:
+      repo: danielnachumdev/skills::pr-screenshots
+  - id: triage-board
+    type: github
+    def:
+      repo: danielnachumdev/skills::triage-board
+  - id: writing-python
+    type: github
+    def:
+      repo: danielnachumdev/skills::writing-python
+
+# Every skill in the repo is installed; nothing to list here when one is added.
+plugins:
+  - id: bags-of-tricks
+    type: github
+    def:
+      repo: YuvalShaffir/bags-of-tricks
+
+servers: []
+tools: []
