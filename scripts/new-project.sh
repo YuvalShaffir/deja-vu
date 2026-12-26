@@ -69,6 +69,7 @@ step "Renaming my-package to $name"
 # This script belongs to the template, not to the projects made from it.
 git rm -q scripts/new-project.sh
 git mv src/my_package "src/$module"
+# shellcheck disable=SC2016 # perl, not the shell, expands $ENV{...}
 git grep -lIzE 'my[-_]package' -- . ':!uv.lock' |
   NAME="$name" MODULE="$module" xargs -0 perl -pi -e \
     's/my-package/$ENV{NAME}/g; s/my_package/$ENV{MODULE}/g'
