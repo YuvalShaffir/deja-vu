@@ -53,4 +53,6 @@ There is no result when the scan was skipped: private repo, Dependabot PR, fork 
 
 Commit `capabilities.yaml` and `capabilities.lock` after any of these.
 
+Python code follows the `writing-python` skill. Use it before writing or changing any Python.
+
 Use `code-review` on finished changes before opening a PR, and `pr` to write its description.

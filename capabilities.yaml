@@ -78,5 +78,23 @@ skills:
     def:
       repo: mattpocock/skills::skills/productivity/writing-for-agents
 
+  # https://github.com/danielnachumdev/skills
+  - id: async
+    type: github
+    def:
+      repo: danielnachumdev/skills::async
+  - id: pr-screenshots
+    type: github
+    def:
+      repo: danielnachumdev/skills::pr-screenshots
+  - id: triage-board
+    type: github
+    def:
+      repo: danielnachumdev/skills::triage-board
+  - id: writing-python
+    type: github
+    def:
+      repo: danielnachumdev/skills::writing-python
+
 servers: []
 tools: []

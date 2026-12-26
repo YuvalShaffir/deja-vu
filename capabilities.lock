@@ -1,7 +1,15 @@
 version: 1
 generator: capa@3.1.0
-generatedAt: '2026-12-26T11:23:57.864Z'
+generatedAt: '2026-12-26T11:31:23.605Z'
 skills:
+  - id: async
+    source: github
+    repo: danielnachumdev/skills
+    skillName: async
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 52e0bb419e8ae530fbc6c53a2c3d0836a5fc6ad9
+    resolvedVersion: null
   - id: capabilities-manager
     source: github
     repo: infragate/capa
@@ -98,6 +106,14 @@ skills:
     requestedRef: null
     resolvedRef: d1478fcb140db0b93c0c8df17bcfd311844749d0
     resolvedVersion: v1.3.2
+  - id: pr-screenshots
+    source: github
+    repo: danielnachumdev/skills
+    skillName: pr-screenshots
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 52e0bb419e8ae530fbc6c53a2c3d0836a5fc6ad9
+    resolvedVersion: null
   - id: setup-matt-pocock-skills
     source: github
     repo: mattpocock/skills
@@ -130,6 +146,14 @@ skills:
     requestedRef: null
     resolvedRef: d1478fcb140db0b93c0c8df17bcfd311844749d0
     resolvedVersion: v1.3.2
+  - id: triage-board
+    source: github
+    repo: danielnachumdev/skills
+    skillName: triage-board
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 52e0bb419e8ae530fbc6c53a2c3d0836a5fc6ad9
+    resolvedVersion: null
   - id: writing-for-agents
     source: github
     repo: mattpocock/skills
@@ -138,5 +162,13 @@ skills:
     requestedRef: null
     resolvedRef: d1478fcb140db0b93c0c8df17bcfd311844749d0
     resolvedVersion: v1.3.2
+  - id: writing-python
+    source: github
+    repo: danielnachumdev/skills
+    skillName: writing-python
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 52e0bb419e8ae530fbc6c53a2c3d0836a5fc6ad9
+    resolvedVersion: null
 plugins: []
 hooks: []

@@ -40,7 +40,7 @@ The script creates and clones the repo, renames the package, sets up the `depend
 ## How it fits together
 
 - **[green-or-go-home](https://github.com/YuvalShaffir/green-or-go-home)** holds the CI. The workflows here only call its reusable workflows at `@v1`, so a fix there reaches every project without a change in each repo.
-- **[CAPA](https://capa.sh)** installs the skills listed in `capabilities.yaml`. For now they come from [mattpocock/skills](https://github.com/mattpocock/skills). To use another agent, change `providers` and run `capa install`.
+- **[CAPA](https://capa.sh)** installs the skills listed in `capabilities.yaml`. For now they come from [mattpocock/skills](https://github.com/mattpocock/skills) and [danielnachumdev/skills](https://github.com/danielnachumdev/skills). To use another agent, change `providers` and run `capa install`.
 - **[bags-of-tricks](https://github.com/YuvalShaffir/bags-of-tricks)** will hold my own skills. Once they exist, they go in `capabilities.yaml` too.
 
 ## Public and private repos
