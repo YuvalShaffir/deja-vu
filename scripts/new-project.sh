@@ -107,6 +107,15 @@ EOF
 step "Configuring $repo"
 gh label create dependencies --repo "$repo" --force \
   --color 0366d6 --description "Dependency updates"
+# Read by the release workflow after a PR is merged.
+gh label create bumpPatch --repo "$repo" --force \
+  --color fef2c0 --description "Release: bump patch on merge"
+gh label create bumpMinor --repo "$repo" --force \
+  --color 006b75 --description "Release: bump minor on merge"
+gh label create bumpMajor --repo "$repo" --force \
+  --color d93f0b --description "Release: bump major on merge"
+gh label create noBump --repo "$repo" --force \
+  --color e99695 --description "Release: no new version on merge"
 gh api --silent --method PATCH "repos/$repo" \
   -F allow_auto_merge=true -F delete_branch_on_merge=true
 

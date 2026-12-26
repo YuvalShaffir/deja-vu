@@ -25,6 +25,12 @@ uv run --locked --no-build pytest --cov --cov-report=term-missing --cov-fail-und
 - `--no-build` means every dependency needs a wheel. An sdist-only package fails in CI.
 - `CI passed` is the only check required to merge. It is green when every Python version passes.
 
+## Releases
+
+Give every PR exactly one label: `bumpPatch` for fixes, `bumpMinor` for features, `bumpMajor` for breaking changes, or `noBump` when users don't need a new version. After the merge, CI tags the next version and creates a GitHub Release with the built package.
+
+The release tag is the version. Leave `version` in `pyproject.toml` alone: CI fills it in while building, so a local install always reports the value in the file.
+
 ## Read the SonarQube Cloud result on a PR
 
 A green `sonarqube` job only means the scan ran, not that the quality gate passed. Read the result from the API (public projects need no token), with the PR number in `PR`:

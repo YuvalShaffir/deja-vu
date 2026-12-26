@@ -8,5 +8,6 @@
 
 ## Checklist
 
+- [ ] One release label is set: `bumpPatch`, `bumpMinor`, `bumpMajor` or `noBump`
 - [ ] Tests cover the change
 - [ ] Docs are updated, if behavior changed

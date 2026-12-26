@@ -8,7 +8,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }} # never cancel a release
 
 permissions:
   contents: read
@@ -41,6 +41,18 @@ jobs:
         run: |
           echo "python: $RESULT"
           [ "$RESULT" = "success" ]
+
+  # Tags the next version and creates a GitHub Release with the built package,
+  # based on the labels of the PRs merged since the last release.
+  release:
+    needs: [ci-passed]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: YuvalShaffir/green-or-go-home/.github/workflows/semver-release.yml@v1
+    permissions:
+      contents: write
+      pull-requests: read
+    with:
+      build: true
 
   # Does nothing unless the PR was opened by Dependabot.
   dependabot-auto-merge:
