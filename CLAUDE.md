@@ -1,0 +1,53 @@
+# CLAUDE.md
+
+## Setup
+
+```bash
+uv sync
+uv run pre-commit install
+```
+
+## Run the checks exactly like CI
+
+CI is `python-ci.yml@v1` from [green-or-go-home](https://github.com/YuvalShaffir/green-or-go-home), called by `.github/workflows/ci.yml`. It runs these commands on Python 3.11, 3.12 and 3.13:
+
+```bash
+uv sync --locked --no-build --all-groups
+uv run --locked --no-build ruff check .
+uv run --locked --no-build ruff format --check .
+uv run --locked --no-build mypy
+uv run --locked --no-build pytest --cov --cov-report=term-missing --cov-fail-under=80
+```
+
+- To use one CI version, run `export UV_PYTHON=3.11` first. uv downloads it if needed and rebuilds `.venv`.
+- After changing dependencies in `pyproject.toml`, run `uv lock` and commit `uv.lock`. `--locked` fails on a stale lockfile.
+- `--no-build` means every dependency needs a wheel. An sdist-only package fails in CI.
+- `CI passed` is the only check required to merge. It is green when every Python version passes.
+
+## Read the SonarQube Cloud result on a PR
+
+A green `sonarqube` job only means the scan ran, not that the quality gate passed. Read the result from the API (public projects need no token), with the PR number in `PR`:
+
+```bash
+PR=123
+KEY=$(sed -n 's/^sonar.projectKey=//p' sonar-project.properties)
+API=https://sonarcloud.io/api
+
+curl -s "$API/qualitygates/project_status?projectKey=$KEY&pullRequest=$PR"
+curl -s "$API/issues/search?componentKeys=$KEY&pullRequest=$PR&resolved=false"
+curl -s "$API/hotspots/search?projectKey=$KEY&pullRequest=$PR"
+```
+
+In the browser: `https://sonarcloud.io/summary/new_code?id=<KEY>&pullRequest=<PR>`.
+
+There is no result when the scan was skipped: private repo, Dependabot PR, fork PR or no `SONAR_TOKEN` secret. The "Check SonarQube prerequisites" job prints the reason.
+
+## Skills
+
+These come from [bag-of-tricks](https://github.com/YuvalShaffir/bag-of-tricks), installed globally in `~/.claude`. If one is missing, say so and carry on without it.
+
+- `writing-python`: the code conventions. Use it before writing or changing any Python.
+- `new-feature`: use it when starting a feature, before writing code.
+- `python-solid-review`: use it on finished Python changes before opening a PR, and when asked to review Python design or quality.
+
+Skills for this project only go in `.claude/skills/<skill-name>/SKILL.md` and are committed.
