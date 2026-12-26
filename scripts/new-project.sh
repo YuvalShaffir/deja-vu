@@ -50,7 +50,7 @@ repo="$OWNER/$name"
 
 # --- Prerequisites -----------------------------------------------------------
 
-for tool in gh git uv perl; do
+for tool in gh git uv perl capa; do
   command -v "$tool" >/dev/null || die "'$tool' is not installed or not on PATH"
 done
 gh auth status --active --hostname github.com >/dev/null 2>&1 ||
@@ -108,6 +108,7 @@ step "Installing dependencies"
 uv lock
 uv sync
 uv run pre-commit install
+capa --headless install --yes
 # The new name can change import order and line lengths.
 uv run ruff check --fix .
 uv run ruff format .
