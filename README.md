@@ -14,7 +14,7 @@ This setup was inspired by my genius friend Daniel Nachum ([@danielnachumdev](ht
 - **Dependabot:** weekly updates for uv and GitHub Actions, merged automatically once CI passes.
 - **Releases:** pushing a `v*.*.*` tag runs the release workflow. PyPI publishing has a known limitation, explained at the top of [`release.yml`](.github/workflows/release.yml).
 - **GitHub files:** issue forms, a PR template and code owners.
-- **Agent setup:** an `AGENTS.md` with the project's commands, which `CLAUDE.md` imports for Claude Code, and a `capabilities.yaml` that installs the same pinned skills in every project.
+- **Agent setup:** an `AGENTS.md` with the project's commands, which `CLAUDE.md` imports for Claude Code, and a `capabilities.yaml` that installs the same set of skills in every project. Each project gets the newest versions when it's created, then pins them in its own `capabilities.lock`.
 
 ## Start a project
 
